@@ -1,0 +1,3 @@
+import { getDb, reports, jsonError, parseJson, DEMO_USER_ID } from "../_lib";
+
+export async function POST(request: Request) { try { const body = await parseJson<{ dreamId?:number; commentId?:number; targetUserId?:number; reason?:string }>(request); if (!body.reason?.trim()) return Response.json({ error: "reason is required" }, { status: 400 }); const db = getDb(); const [report] = await db.insert(reports).values({ reporterId: DEMO_USER_ID, dreamId: body.dreamId, commentId: body.commentId, targetUserId: body.targetUserId, reason: body.reason.trim() }).returning(); return Response.json({ report }, { status: 201 }); } catch (error) { return jsonError(error); } }

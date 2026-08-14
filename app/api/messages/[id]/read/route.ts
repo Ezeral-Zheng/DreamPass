@@ -1,0 +1,2 @@
+import { eq, getDb, messages, jsonError } from "../../../_lib";
+export async function POST(_request: Request, context: { params: Promise<{ id:string }> }) { try { const { id } = await context.params; const db = getDb(); await db.update(messages).set({ readAt: new Date().toISOString() }).where(eq(messages.id, Number(id))); return Response.json({ ok: true }); } catch (error) { return jsonError(error); } }

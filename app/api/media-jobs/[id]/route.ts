@@ -1,0 +1,2 @@
+import { eq, getDb, mediaJobs, jsonError, DEMO_USER_ID } from "../../_lib";
+export async function GET(_request: Request, context: { params: Promise<{ id:string }> }) { try { const { id } = await context.params; const db = getDb(); const [job] = await db.select().from(mediaJobs).where(eq(mediaJobs.id, Number(id))); if (!job || job.userId !== DEMO_USER_ID) return Response.json({ error: "job not found" }, { status: 404 }); return Response.json({ job }); } catch (error) { return jsonError(error); } }
