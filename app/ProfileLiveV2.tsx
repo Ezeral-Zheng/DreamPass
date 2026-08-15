@@ -6,7 +6,7 @@ type Dream = { id:number; title:string; rawText:string; mood:string; tags:string
 type Panel = "我的梦境"|"我的收藏"|"遇见记录"|"匹配偏好"|"设置";
 const fallbackImage = "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&h=560&fit=crop&auto=format";
 const tags = (value:Dream["tags"]):string[] => { if(Array.isArray(value)) return value; try{const parsed=JSON.parse(value||"[]");return Array.isArray(parsed)?parsed:[]}catch{return []} };
-const toPost = (dream:Dream) => ({id:dream.id,title:dream.title,mood:dream.mood,text:dream.rawText,user:dream.user?.displayName||"望月者_莫言",avatar:dream.user?.avatar||"莫",likes:dream.likes||0,saves:dream.saves||0,tags:tags(dream.tags),image:dream.imageUrl||dream.media?.find(x=>x.type==="image")?.url||fallbackImage,media:dream.media,comments:dream.comments||[]});
+const toPost = (dream:Dream) => ({id:dream.id,title:dream.title,mood:dream.mood,text:dream.rawText,user:dream.user?.displayName||"望月者_莫言",avatar:dream.user?.avatar||"🌙",likes:dream.likes||0,saves:dream.saves||0,tags:tags(dream.tags),image:dream.imageUrl||dream.media?.find(x=>x.type==="image")?.url||fallbackImage,media:dream.media,comments:dream.comments||[]});
 
 export default function ProfileLiveV2({onOpen,notify}:{onOpen:(post:any)=>void;notify:(message:string)=>void}){
   const [mine,setMine]=useState<Dream[]>([]); const [saved,setSaved]=useState<Dream[]>([]); const [matches,setMatches]=useState<any[]>([]); const [panel,setPanel]=useState<Panel|null>(null); const [loading,setLoading]=useState(true); const [preferences,setPreferences]=useState({defaultVisibility:"private",allowMatching:true,allowStrangerReplies:true});

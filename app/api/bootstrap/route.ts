@@ -17,9 +17,9 @@ export async function POST() {
     const existing = await db.select({ value: count() }).from(users);
     if ((existing[0]?.value || 0) > 0) { await db.update(comments).set({ status: "deleted" }).where(eq(comments.body, "该评论已删除")); for (let i = 0; i < seedEngagement.length; i++) await db.update(dreams).set({ baseLikes: seedEngagement[i].likes, baseSaves: seedEngagement[i].saves }).where(eq(dreams.id, i + 1)); return Response.json({ ok: true, seeded: false }); }
     await db.insert(users).values([
-      { id: 1, handle: "wangyuezhe", displayName: "望月者_莫言", avatar: "莫", bio: "住在自己的梦里" },
-      { id: 2, handle: "nanfanglaixin", displayName: "南方来信", avatar: "南", bio: "在梦里寻找出口" },
-      { id: 3, handle: "linjianmanbu", displayName: "林间漫步", avatar: "林", bio: "听见森林的声音" },
+      { id: 1, handle: "wangyuezhe", displayName: "望月者_莫言", avatar: "🌙", bio: "住在自己的梦里" },
+      { id: 2, handle: "nanfanglaixin", displayName: "南方来信", avatar: "🚪", bio: "在梦里寻找出口" },
+      { id: 3, handle: "linjianmanbu", displayName: "林间漫步", avatar: "🌲", bio: "听见森林的声音" },
     ]);
     for (let i = 0; i < seed.length; i++) {
       const [title, rawText, mood, tagList] = seed[i];

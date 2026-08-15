@@ -26,6 +26,6 @@ export async function POST(request: Request, context: { params: Promise<{ id:str
     if (body.parentId) { const [parent] = await db.select().from(comments).where(and(eq(comments.id, body.parentId), eq(comments.dreamId, dreamId), ne(comments.status, "deleted"))); if (!parent) return Response.json({ error: "parent comment not found" }, { status: 400 }); }
     const [comment] = await db.insert(comments).values({ userId: DEMO_USER_ID, dreamId, body: body.body.trim(), parentId: body.parentId }).returning();
     if (dream.userId !== DEMO_USER_ID) await db.insert(notifications).values({ userId: dream.userId, kind: body.parentId ? "comment_reply" : "reply", title: body.parentId ? "有人回复了你的评论" : "有人回应了你的梦", body: body.body.trim(), entityId: dreamId });
-    return Response.json({ comment }, { status: 201 });
+    return Response.json({ comment: { ...comment, user: { id: DEMO_USER_ID, displayName: "望月者_莫言", avatar: (await db.select({ avatar: users.avatar }).from(users).where(eq(users.id, DEMO_USER_ID)))[0]?.avatar || "🌙", }, likes: 0, liked: false } }, { status: 201 });
   } catch (error) { return jsonError(error); }
 }

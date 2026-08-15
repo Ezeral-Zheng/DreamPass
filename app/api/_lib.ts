@@ -1,8 +1,8 @@
-import { asc, desc, eq, and, ne, sql } from "drizzle-orm";
+import { asc, desc, eq, and, ne, or, sql } from "drizzle-orm";
 import { getDb } from "../../db";
 import { users, userPreferences, dreams, interactions, comments, commentInteractions, dreamMedia, notifications, matches, messages, interpretations, mediaJobs, userRelations, reports } from "../../db/schema";
 
-export { asc, and, desc, eq, ne, sql, getDb, users, userPreferences, dreams, interactions, comments, commentInteractions, dreamMedia, notifications, matches, messages, interpretations, mediaJobs, userRelations, reports };
+export { asc, and, desc, eq, ne, or, sql, getDb, users, userPreferences, dreams, interactions, comments, commentInteractions, dreamMedia, notifications, matches, messages, interpretations, mediaJobs, userRelations, reports };
 export const DEMO_USER_ID = 1;
 
 export function jsonError(error: unknown, status = 500) {

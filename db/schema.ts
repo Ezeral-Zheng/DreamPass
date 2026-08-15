@@ -37,11 +37,11 @@ export const dreamMedia = sqliteTable("dream_media", {
 });
 
 export const matches = sqliteTable("matches", {
-  id: integer("id").primaryKey({ autoIncrement: true }), userAId: integer("user_a_id").notNull().references(() => users.id), userBId: integer("user_b_id").notNull().references(() => users.id), dreamAId: integer("dream_a_id").notNull().references(() => dreams.id), dreamBId: integer("dream_b_id").notNull().references(() => dreams.id), score: integer("score").notNull().default(0), status: text("status").notNull().default("suggested"), ...timestamps,
+  id: integer("id").primaryKey({ autoIncrement: true }), userAId: integer("user_a_id").notNull().references(() => users.id), userBId: integer("user_b_id").notNull().references(() => users.id), dreamAId: integer("dream_a_id").notNull().references(() => dreams.id), dreamBId: integer("dream_b_id").notNull().references(() => dreams.id), score: integer("score").notNull().default(0), status: text("status").notNull().default("suggested"), initiatedBy: integer("initiated_by").references(() => users.id), initiatedAt: text("initiated_at"), unlockedAt: text("unlocked_at"), ...timestamps,
 });
 
 export const messages = sqliteTable("messages", {
-  id: integer("id").primaryKey({ autoIncrement: true }), matchId: integer("match_id").references(() => matches.id), senderId: integer("sender_id").notNull().references(() => users.id), receiverId: integer("receiver_id").notNull().references(() => users.id), body: text("body").notNull(), readAt: text("read_at"), ...timestamps,
+  id: integer("id").primaryKey({ autoIncrement: true }), matchId: integer("match_id").references(() => matches.id), senderId: integer("sender_id").notNull().references(() => users.id), receiverId: integer("receiver_id").notNull().references(() => users.id), body: text("body").notNull(), messageType: text("message_type").notNull().default("chat"), readAt: text("read_at"), ...timestamps,
 });
 
 export const interpretations = sqliteTable("interpretations", {
