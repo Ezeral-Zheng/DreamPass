@@ -34,12 +34,14 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const body = await parseJson<{ title?:string; rawText?:string; expandedText?:string; mood?:string; tags?:string[]; imageUrl?:string; visibility?:string; includeVideo?:boolean }>(request);
+    const body = await parseJson<{ title?:string; rawText?:string; expandedText?:string; mood?:string; tags?:string[]; imageUrl?:string; visibility?:string; includeVideo?:boolean; includeMedia?:boolean }>(request);
     if (!body.rawText?.trim()) return Response.json({ error: "rawText is required" }, { status: 400 });
     const db = getDb(); const visibility = body.visibility || "private";
     const [dream] = await db.insert(dreams).values({ userId: DEMO_USER_ID, title: body.title?.trim() || "未命名梦境", rawText: body.rawText.trim(), expandedText: body.expandedText, mood: body.mood || "平静", tags: JSON.stringify(body.tags || []), imageUrl: body.imageUrl, visibility, status: visibility === "public" ? "published" : "draft" }).returning();
-    const thumbnail = body.imageUrl || "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&h=560&fit=crop&auto=format";
-    await db.insert(dreamMedia).values([{ dreamId:dream.id, userId:DEMO_USER_ID, type:"image", url:thumbnail, thumbnailUrl:thumbnail, status:"ready", prompt:dream.expandedText||dream.rawText, sortOrder:0 }, ...(body.includeVideo ? [{ dreamId:dream.id, userId:DEMO_USER_ID, type:"video", url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", thumbnailUrl:thumbnail, status:"ready", prompt:dream.expandedText||dream.rawText, sortOrder:1 }] : [])]);
+    if (body.includeMedia !== false) {
+      const thumbnail = body.imageUrl || "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=900&h=560&fit=crop&auto=format";
+      await db.insert(dreamMedia).values([{ dreamId:dream.id, userId:DEMO_USER_ID, type:"image", url:thumbnail, thumbnailUrl:thumbnail, status:"ready", prompt:dream.expandedText||dream.rawText, sortOrder:0 }, ...(body.includeVideo ? [{ dreamId:dream.id, userId:DEMO_USER_ID, type:"video", url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4", thumbnailUrl:thumbnail, status:"ready", prompt:dream.expandedText||dream.rawText, sortOrder:1 }] : [])]);
+    }
     return Response.json({ dream: normalizeDream(dream) }, { status: 201 });
   } catch (error) { return jsonError(error); }
 }
