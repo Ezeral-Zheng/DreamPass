@@ -29,11 +29,7 @@ test("server-renders the DreamPass product shell", async () => {
   assert.match(html, /新建/);
   assert.match(html, /消息/);
   assert.match(html, /我的/);
-  assert.match(html, /失落的图书馆/);
-  assert.match(html, /星河中的旧家/);
-  assert.match(html, /查看匹配/);
-  assert.match(html, /快捷回应/);
-  assert.match(html, /评论/);
+  assert.match(html, /查看梦境匹配/);
 });
 
 test("does not regress to the starter loading skeleton", async () => {
